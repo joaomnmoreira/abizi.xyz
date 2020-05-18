@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Terraform &#8212; Geek Stuff 0.0.1 documentation</title>
+    <link rel="stylesheet" href="../../_static/alabaster.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
+    <script id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Vagrant" href="vagrant.html" />
+    <link rel="prev" title="Sphinx" href="sphinx.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <div class="section" id="terraform">
+<h1>Terraform<a class="headerlink" href="#terraform" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="reference">
+<h2>Reference<a class="headerlink" href="#reference" title="Permalink to this headline">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://blog.gruntwork.io/how-to-manage-terraform-state-28f5697e68fa">[Gruntwork] How to manage Terraform state</a></p></li>
+<li><p><a class="reference external" href="https://github.com/MattMorgis/digitalocean-spaces-terraform-backend">Terraform S3 Backend</a></p></li>
+<li><p><a class="reference external" href="https://jamesmckay.net/2016/09/sharing-data-between-terraform-configurations/">Sharing data between terraform configurations</a></p></li>
+</ul>
+</div>
+<div class="section" id="commands">
+<h2>Commands<a class="headerlink" href="#commands" title="Permalink to this headline">¶</a></h2>
+<blockquote>
+<div><ul class="simple">
+<li><p>Terraform init</p></li>
+</ul>
+</div></blockquote>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">terraform init -reconfigure -get-plugins=true -backend-config=access_key=$SPACES_ACCESS_TOKEN -backend-config=secret_key=$SPACES_SECRET_KEY</span>
+
+<span class="go">- Terraform plan</span>
+</pre></div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">terraform plan -var &quot;do_token=${DIGITALOCEAN_ACCESS_TOKEN}&quot; -out=tfplan -input=false</span>
+<span class="go">terraform plan -var &quot;do_token=${DIGITALOCEAN_ACCESS_TOKEN}&quot; -var &quot;spaces_token=${SPACES_ACCESS_TOKEN}&quot; -var &quot;spaces_secret=${SPACES_SECRET_KEY}&quot; -out=tfplan -input=false</span>
+
+<span class="go">- Terraform apply</span>
+</pre></div>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">terraform apply -input=false tfplan</span>
+</pre></div>
+</div>
+</div>
+</div>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Geek Stuff</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ansible.html">Ansible</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cybersecurity.html">Cyber Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flutter.html">Flutter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hardening.html">Hardening</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hugo.html">Hugo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linux.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kubernetes.html">Kubernetes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prometheus.html">Prometheus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quarkus.html">Quarkus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="redhat.html">Red Hat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="strapi.html">Strapi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sphinx.html">Sphinx</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Terraform</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#reference">Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#commands">Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="vagrant.html">Vagrant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="windows.html">Windows</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../he/hiit.html">HIIT</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="sphinx.html" title="previous chapter">Sphinx</a></li>
+      <li>Next: <a href="vagrant.html" title="next chapter">Vagrant</a></li>
+  </ul></li>
+</ul>
+</div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" />
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer" margin:auto>
+        &copy;  <a href="mailto://joao.mn.moreira@gmail.com">2020, Joao Moreira</a>
+    <br>
+      <a href="https://www.sphinx-doc.org/en/master/">Sphinx</a> 3.0.1 & <a href="https://github.com/bitprophet/alabaster"> Alabaster</a> 0.7.12    
+    <br>
+      Last updated on May 19, 2020
+    </div>
+  </body>
+</html>
