@@ -8,7 +8,7 @@ services:
       - PUID=1002
       - PGID=1002
       - TZ=Europe/Lisbon
-      - USER=jmoreira
+      - USER=<username>
       - PASS=<password>
       - TRANSMISSION_DOWNLOAD_DIR=/downloads/complete
       - TRANSMISSION_INCOMPLETE_DIR=/downloads/incomplete
