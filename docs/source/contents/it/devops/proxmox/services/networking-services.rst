@@ -174,7 +174,7 @@ Example multi-bridge configuration:
    # Management bridge (existing)
    auto vmbr0
    iface vmbr0 inet static
-       address 192.168.1.240/24
+       address <proxmox-host-ip>/24
        gateway 192.168.1.1
        bridge-ports enp0s31f6
        bridge-stp off

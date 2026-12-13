@@ -180,7 +180,7 @@ collect_config() {
     
     read -p "Enter mount point path [/mnt/nas-home]: " MOUNT_POINT
     read -p "Enter LXC Container ID (where Docker runs) [23001]: " LXC_CONTAINER_ID
-    read -p "Enter Kodi/NFS client IP address [192.168.8.15]: " KODI_IP
+    read -p "Enter Kodi/NFS client IP address: " KODI_IP
     
     # Use defaults if empty
     if [[ -z "$MOUNT_POINT" ]]; then
@@ -192,7 +192,8 @@ collect_config() {
     fi
     
     if [[ -z "$KODI_IP" ]]; then
-        KODI_IP="192.168.8.15"
+        error "Kodi/NFS client IP address is required"
+        exit 1
     fi
     
     # Validate mount point exists

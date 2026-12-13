@@ -261,7 +261,7 @@ Cloud-Init Configuration
    
    # Configure Cloud-Init
    qm set 100 --ciuser ubuntu --cipassword password
-   qm set 100 --ipconfig0 ip=192.168.1.100/24,gw=192.168.1.1
+   qm set 100 --ipconfig0 ip=<vm-ip>/24,gw=192.168.1.1
    qm set 100 --nameserver 8.8.8.8
    qm set 100 --searchdomain local
 

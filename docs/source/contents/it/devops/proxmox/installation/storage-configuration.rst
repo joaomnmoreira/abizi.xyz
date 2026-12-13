@@ -151,7 +151,7 @@ For network-attached storage:
    mkdir -p /mnt/nas-storage
    
    # Add to fstab for persistent mounting
-   echo "192.168.1.100:/volume1/proxmox /mnt/nas-storage nfs defaults 0 0" >> /etc/fstab
+   echo "<nas-ip>:/volume1/proxmox /mnt/nas-storage nfs defaults 0 0" >> /etc/fstab
    
    # Mount immediately
    mount -a
@@ -161,7 +161,7 @@ Add NFS to Proxmox:
 1. **Datacenter** → **Storage** → **Add** → **NFS**
 2. **Configuration**:
    - **ID**: ``NAS-Storage``
-   - **Server**: ``192.168.1.100``
+   - **Server**: ``<nas-ip>``
    - **Export**: ``/volume1/proxmox``
    - **Content**: Select appropriate types
 
@@ -176,7 +176,7 @@ For iSCSI targets:
    apt install open-iscsi
    
    # Discover iSCSI targets
-   iscsiadm -m discovery -t st -p 192.168.1.200
+   iscsiadm -m discovery -t st -p <iscsi-target-ip>
    
    # Login to target
    iscsiadm -m node --login

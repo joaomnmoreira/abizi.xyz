@@ -74,7 +74,7 @@ Prometheus + Grafana Setup
      --hostname monitoring \
      --memory 4096 \
      --cores 2 \
-     --net0 name=eth0,bridge=vmbr0,ip=192.168.1.50/24,gw=192.168.1.1 \
+     --net0 name=eth0,bridge=vmbr0,ip=<monitoring-ct-ip>/24,gw=192.168.1.1 \
      --storage local-lvm \
      --rootfs local-lvm:20
 
@@ -132,11 +132,11 @@ Prometheus + Grafana Setup
    
      - job_name: 'node-exporter'
        static_configs:
-         - targets: ['192.168.1.240:9100']  # Proxmox host
+         - targets: ['<proxmox-host-ip>:9100']  # Proxmox host
    
      - job_name: 'pve-exporter'
        static_configs:
-         - targets: ['192.168.1.240:9221']  # Proxmox PVE exporter
+         - targets: ['<proxmox-host-ip>:9221']  # Proxmox PVE exporter
 
 **Install Grafana**:
 

@@ -191,7 +191,7 @@ collect_config() {
     read -p "Enter iSCSI target IQN [iqn.2013-03.com.dlink:sagres:home]: " ISCSI_TARGET
     read -p "Enter mount point path [/mnt/nas-library]: " MOUNT_POINT
     read -p "Enter LXC Container ID (where Docker runs) [23001]: " LXC_CONTAINER_ID
-    read -p "Enter Kodi/NFS client IP address [192.168.8.15]: " KODI_IP
+    read -p "Enter Kodi/NFS client IP address: " KODI_IP
     
     # Use defaults if empty (set these first)
     if [[ -z "$NAS_IP" ]]; then
@@ -215,7 +215,8 @@ collect_config() {
     fi
     
     if [[ -z "$KODI_IP" ]]; then
-        KODI_IP="192.168.8.15"
+        error "Kodi/NFS client IP address is required"
+        return 1
     fi
     
     # Validate required fields
