@@ -72,7 +72,7 @@ jobs:
         with:
           documentation_path: docs/source
           requirements_path: ./requirements.txt
-          python_version: '3.11'
+          python_version: '3.12'
           cache: false
 
 #      - name: Deploy documentation
